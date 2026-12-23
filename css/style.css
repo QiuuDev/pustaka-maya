@@ -1,0 +1,111 @@
+/* Tipografi */
+.font-serif-header { font-family: 'Playfair Display', serif; }
+.font-serif-body { font-family: 'Lora', serif; }
+
+/* Utilitas Scrollbar */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* --- LOGIKA 3D BUKU --- */
+
+.book-scene {
+    perspective: 1200px; /* Dipertajam sedikit (1500->1200) agar efek 3D lebih terasa seperti di video */
+    /* Pastikan scene cukup fleksibel */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.book {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    /* KUNCI EFEK VIDEO: 
+       Durasi diubah ke 1s dan Easing disamakan persis dengan .page 
+       agar pergeseran buku (slide) terjadi serentak dengan gerakan kertas.
+    */
+    transition: transform 1s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+/* CLASS PENTING: .book-open
+   Digunakan untuk menggeser buku ke kanan saat dibuka 
+   agar tulang buku (spine) berada tepat di tengah layar.
+*/
+.book.book-open {
+    transform: translateX(50%);
+}
+
+/* Responsif untuk Mobile: Geser lebih sedikit atau sesuaikan */
+@media (max-width: 768px) {
+    .book.book-open {
+        /* Di HP, mungkin kita tidak ingin geser full 50% jika layar sempit,
+           tapi untuk efek 'center spine' tetap diperlukan 50% relative terhadap bukunya */
+        transform: translateX(50%); 
+    }
+    /* Perkecil sedikit container agar muat saat terbuka */
+    .book-scene {
+        transform: scale(0.9);
+    }
+}
+
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    transform-origin: left center; /* Titik putar di tulang buku (kiri) */
+    transform-style: preserve-3d;
+    /* Durasi diset ke 1s untuk efek yang lebih elegan dan sinkron dengan .book */
+    transition: transform 1s cubic-bezier(0.645, 0.045, 0.355, 1);
+    background-color: white;
+    box-shadow: inset -2px 0 5px rgba(0,0,0,0.05);
+    border-radius: 0 8px 8px 0;
+}
+
+.front, .back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    padding: 2rem;
+    overflow-y: auto;
+    background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+    background-color: #fffbf0;
+}
+
+.front {
+    z-index: 2;
+}
+
+.back {
+    transform: rotateY(180deg);
+    z-index: 1;
+    border-right: 3px solid rgba(0,0,0,0.1); /* Efek lipatan tengah */
+    background-color: #fdf6e3;
+    border-radius: 8px 0 0 8px;
+}
+
+/* Class saat halaman dibalik */
+.flipped {
+    transform: rotateY(-180deg);
+}
+
+/* Cover styling di Grid */
+.book-cover {
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    transition: transform 0.3s;
+}
+.book-cover:hover {
+    transform: translateY(-5px);
+}
+
+/* Comic Styles */
+.comic-panel {
+    border: 2px solid #333;
+    box-shadow: 3px 3px 0 #333;
+}
+
+/* Z-Index Helper */
+.z-50 { z-index: 50; }

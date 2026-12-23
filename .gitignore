@@ -1,0 +1,25 @@
+
+# Local secrets, dependencies, output
+.env
+.env.*
+!.env.example
+*.log
+*.sqlite
+*.db
+*.sql
+*.pem
+*.key
+*.jks
+*.keystore
+node_modules/
+vendor/
+.venv/
+__pycache__/
+.dart_tool/
+build/
+dist/
+.idea/
+.vscode/
+AGENTS.md
+CLAUDE.md
+*.bak
